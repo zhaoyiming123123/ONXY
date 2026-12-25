@@ -1,0 +1,753 @@
+/*! Lucian UX/UI Prompt #452 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#452 */
+/*! Lucian UX/UI Prompt #417 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#417 */
+.page {
+  --color-bg-base: #0a0a0b;
+  --color-bg-surface: #151618;
+  --color-bg-card: #1f2022;
+  --color-bg-card-hover: #28292c;
+  --color-accent-default: #ececec;
+  --color-text-primary: #f2f2f2;
+  --color-text-secondary: #b8b8b8;
+  --color-text-muted: #8a8a8a;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-default: rgba(255, 255, 255, 0.14);
+  --color-border-focus: rgba(255, 255, 255, 0.45);
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  color: var(--color-text-primary);
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+}
+
+.sidebar {
+  display: flex;
+  flex: 0 0 252px;
+  flex-direction: column;
+  width: 252px;
+  min-width: 0;
+  padding: 16px 12px;
+  border-right: 1px solid var(--color-border-subtle);
+  background: rgba(18, 23, 30, 0.72);
+  overflow: hidden;
+  transition: width 600ms cubic-bezier(0.3, 1.3, 0.45, 1), flex-basis 600ms cubic-bezier(0.3, 1.3, 0.45, 1);
+}
+
+.collapsed .sidebar {
+  flex-basis: 58px;
+  width: 58px;
+}
+
+.sideHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  margin-bottom: 10px;
+}
+
+.sideBrand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 4px;
+  font-family: Bahnschrift, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.brandDot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-accent-default);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+.sideToggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 1px solid var(--color-border-default);
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color 180ms ease, transform 450ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.sideToggle:hover {
+  color: var(--color-text-primary);
+  transform: scale(1.08);
+}
+
+.collapsed .sideBrand span:last-child,
+.collapsed .sideLabel,
+.collapsed .searchWrap,
+.collapsed .conversationList,
+.collapsed .modelPanel {
+  display: none;
+}
+
+.newChat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  margin-bottom: 12px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.newChat:hover:not(:disabled) {
+  border-color: var(--color-border-focus);
+  background: var(--color-bg-card);
+}
+
+.collapsed .newChat {
+  width: 34px;
+  margin: 0 auto 12px;
+  padding: 0;
+}
+
+.searchWrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px 0 28px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-size: 12px;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+}
+
+.conversationList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.conversationRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 2px;
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+
+.conversationRow:hover,
+.conversationRowActive {
+  background: var(--color-bg-card);
+}
+
+.conversationOpen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 8px 8px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conversationTitle {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversationMeta {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.conversationDelete {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.conversationRow:hover .conversationDelete,
+.conversationRowActive .conversationDelete {
+  opacity: 1;
+}
+
+.conversationDelete:hover {
+  color: #e08a8a;
+}
+
+.emptyHistory {
+  margin: 12px 6px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.modelPanel {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.modelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.modelTitle {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.modelList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.modelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.modelRow:hover:not(:disabled),
+.modelRowActive {
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+}
+
+.modelName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modelMeta {
+  flex: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.modelEmpty {
+  margin: 4px 2px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 0 28px;
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px 0 8px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.topStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.statusText {
+  white-space: nowrap;
+}
+
+.statusSep {
+  opacity: 0.4;
+}
+
+.refreshButton {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.refreshButton:hover:not(:disabled) {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-focus);
+}
+
+.chatScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 6px 2px 20px;
+  scrollbar-width: thin;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 10px 12px 30px;
+  text-align: center;
+}
+
+.greeting {
+  margin: 10px 0 0;
+  font-family: 'Noto Sans SC Medium', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.greetingSub {
+  max-width: 460px;
+  margin: 10px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.messageList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 10px 0;
+}
+
+.messageRow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.messageUser {
+  justify-content: flex-end;
+}
+
+.assistantMark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  margin-top: 18px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+  background: var(--color-bg-card);
+  color: var(--color-accent-default);
+  font-family: Bahnschrift, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.messageBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: min(760px, 90%);
+}
+
+.messageUser .messageBody {
+  align-items: flex-end;
+}
+
+.messageMeta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.messageBubble {
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.userBubble {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px 16px 4px 16px;
+  background: var(--color-bg-card);
+}
+
+.messagePlain {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.streamingCursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 3px;
+  background: var(--color-accent-default);
+  vertical-align: middle;
+  animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.attachmentList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.attachmentChip {
+  padding: 3px 8px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 6px;
+  background: var(--color-bg-base);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.attachmentChipRemovable {
+  cursor: pointer;
+}
+
+.messageError {
+  margin-top: 6px;
+  color: #e08a8a;
+  font-size: 11px;
+}
+
+.composerWrap {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 8px 0 16px;
+}
+
+.promptBox {
+  position: relative;
+  padding: 14px 12px 10px 16px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 24px;
+  background: var(--color-bg-surface);
+  box-shadow: 0 18px 38px -24px rgba(0, 0, 0, 0.6);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.promptBox:focus-within {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 18px 38px -24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.promptBox.generating {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.promptInput {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  max-height: 180px;
+  padding: 0 4px 0 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  overflow-y: auto;
+}
+
+.promptInput:focus {
+  outline: none;
+}
+
+.promptInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.promptBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.promptIconButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 450ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.promptIconButton:hover:not(:disabled) {
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+}
+
+.promptIconButton:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.webToggle {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 15px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: 'Noto Sans SC Medium', 'Microsoft YaHei UI', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.webToggle:hover:not(:disabled) {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-focus);
+}
+
+.webToggleOn {
+  border-color: rgba(118, 184, 245, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent-default);
+}
+
+.sources {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.sources summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sourceList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.sourceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sourceItem:hover {
+  background: var(--color-bg-card);
+}
+
+.sourceTitle {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.sourceMeta {
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.sourceSnippet {
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.modelSelect {
+  max-width: 200px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.modelSelect:hover:not(:disabled) {
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+}
+
+.sendButton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  color: var(--color-bg-base);
+  cursor: pointer;
+  transition: transform 450ms cubic-bezier(0.34, 1.45, 0.64, 1), opacity 180ms ease;
+}
+
+.sendButton:disabled {
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.sendButton:not(:disabled):active {
+  transform: scale(0.88);
+}
+
+.stopButton {
+  background: #ececec;
+  color: #0e1217;
+}
+
+.composerHint {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    flex-basis: 210px;
+    width: 210px;
+  }
+
+  .main {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    position: absolute;
+    z-index: 10;
+    height: 100%;
+    box-shadow: 16px 0 32px -20px rgba(0, 0, 0, 0.6);
+  }
+
+  .topline {
+    padding-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sideToggle,
+  .conversationRow,
+  .promptBox,
+  .promptIconButton,
+  .sendButton,
+  .streamingCursor {
+    transition: none;
+    animation: none !important;
+  }
+}

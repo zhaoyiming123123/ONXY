@@ -1,0 +1,30 @@
+appId: com.nenux.app
+productName: ONXY
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: resources/scripts
+    to: scripts
+  - from: build/icon.png
+    to: icon.png
+asar: true
+npmRebuild: false
+electronDist: node_modules/electron/dist
+win:
+  target:
+    - nsis
+    - dir
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  icon: build/icon.ico
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false

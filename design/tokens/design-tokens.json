@@ -1,0 +1,190 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "大一统计划 Design Tokens v0.2。来源：VISUAL_DESIGN.md v0.2。本文件是 Token 的单一事实来源（D-012）。",
+  "palette": {
+    "graphite": {
+      "950": { "$type": "color", "$value": "#0E1114", "$description": "最深背景 / 强调色上的文字" },
+      "900": { "$type": "color", "$value": "#121417", "$description": "窗口底色" },
+      "850": { "$type": "color", "$value": "#1A1D21", "$description": "内容区表面" },
+      "800": { "$type": "color", "$value": "#23272B", "$description": "卡片" },
+      "750": { "$type": "color", "$value": "#2A2F34", "$description": "卡片悬停" },
+      "700": { "$type": "color", "$value": "#2E3338", "$description": "边框" },
+      "500": { "$type": "color", "$value": "#5F6368", "$description": "弱化文本（仅占位/禁用）" },
+      "300": { "$type": "color", "$value": "#9AA0A6", "$description": "次要文本" },
+      "100": { "$type": "color", "$value": "#E8EAED", "$description": "主文本" }
+    },
+    "ice": {
+      "500": { "$type": "color", "$value": "#45B4DA", "$description": "强调色按下态" },
+      "400": { "$type": "color", "$value": "#5BC8F0", "$description": "强调色默认" },
+      "300": { "$type": "color", "$value": "#7AD6F5", "$description": "强调色悬停" },
+      "subtle": { "$type": "color", "$value": "rgba(91, 200, 240, 0.12)", "$description": "强调色弱背景" }
+    },
+    "status": {
+      "ok": { "$type": "color", "$value": "#4CAF7D" },
+      "warn": { "$type": "color", "$value": "#E0A94A" },
+      "error": { "$type": "color", "$value": "#E05A5A" }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.55)"
+    }
+  },
+  "color": {
+    "bg": {
+      "base": { "$type": "color", "$value": "{palette.graphite.900}", "$description": "窗口最底层" },
+      "surface": { "$type": "color", "$value": "{palette.graphite.850}", "$description": "页面/内容区" },
+      "card": { "$type": "color", "$value": "{palette.graphite.800}", "$description": "卡片/面板" },
+      "cardHover": { "$type": "color", "$value": "{palette.graphite.750}" },
+      "overlay": { "$type": "color", "$value": "{palette.overlay}" }
+    },
+    "text": {
+      "primary": { "$type": "color", "$value": "{palette.graphite.100}" },
+      "secondary": { "$type": "color", "$value": "{palette.graphite.300}" },
+      "muted": { "$type": "color", "$value": "{palette.graphite.500}", "$description": "仅用于占位、禁用、非关键说明" },
+      "inverse": { "$type": "color", "$value": "{palette.graphite.950}", "$description": "强调色背景上的文字" }
+    },
+    "border": {
+      "subtle": { "$type": "color", "$value": "rgba(46, 51, 56, 0.60)" },
+      "default": { "$type": "color", "$value": "{palette.graphite.700}" },
+      "strong": { "$type": "color", "$value": "#3A4046" },
+      "focus": { "$type": "color", "$value": "{palette.ice.400}" }
+    },
+    "accent": {
+      "default": { "$type": "color", "$value": "{palette.ice.400}" },
+      "hover": { "$type": "color", "$value": "{palette.ice.300}" },
+      "active": { "$type": "color", "$value": "{palette.ice.500}" },
+      "subtle": { "$type": "color", "$value": "{palette.ice.subtle}" },
+      "onAccent": { "$type": "color", "$value": "{palette.graphite.950}" }
+    },
+    "status": {
+      "ok": { "$type": "color", "$value": "{palette.status.ok}" },
+      "warn": { "$type": "color", "$value": "{palette.status.warn}" },
+      "error": { "$type": "color", "$value": "{palette.status.error}" },
+      "info": { "$type": "color", "$value": "{palette.ice.400}" }
+    }
+  },
+  "space": {
+    "0": { "$type": "dimension", "$value": "0px" },
+    "1": { "$type": "dimension", "$value": "4px" },
+    "2": { "$type": "dimension", "$value": "8px" },
+    "3": { "$type": "dimension", "$value": "12px" },
+    "4": { "$type": "dimension", "$value": "16px" },
+    "5": { "$type": "dimension", "$value": "20px" },
+    "6": { "$type": "dimension", "$value": "24px" },
+    "8": { "$type": "dimension", "$value": "32px" },
+    "12": { "$type": "dimension", "$value": "48px" },
+    "16": { "$type": "dimension", "$value": "64px" }
+  },
+  "radius": {
+    "none": { "$type": "dimension", "$value": "0px" },
+    "sm": { "$type": "dimension", "$value": "4px" },
+    "md": { "$type": "dimension", "$value": "8px", "$description": "卡片/面板默认" },
+    "lg": { "$type": "dimension", "$value": "12px" },
+    "xl": { "$type": "dimension", "$value": "16px" },
+    "full": { "$type": "dimension", "$value": "9999px" }
+  },
+  "font": {
+    "family": {
+      "sans": { "$type": "fontFamily", "$value": ["Segoe UI", "Microsoft YaHei UI", "system-ui", "sans-serif"] },
+      "mono": { "$type": "fontFamily", "$value": ["Cascadia Mono", "Consolas", "monospace"] }
+    },
+    "size": {
+      "xs": { "$type": "dimension", "$value": "12px", "$description": "辅助文本" },
+      "sm": { "$type": "dimension", "$value": "13px" },
+      "base": { "$type": "dimension", "$value": "14px", "$description": "正文" },
+      "md": { "$type": "dimension", "$value": "16px" },
+      "lg": { "$type": "dimension", "$value": "18px", "$description": "卡片标题" },
+      "xl": { "$type": "dimension", "$value": "22px" },
+      "2xl": { "$type": "dimension", "$value": "28px", "$description": "页面大标题" },
+      "3xl": { "$type": "dimension", "$value": "32px", "$description": "关键指标数字" }
+    },
+    "weight": {
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "semibold": { "$type": "fontWeight", "$value": 600 }
+    },
+    "lineHeight": {
+      "tight": { "$type": "number", "$value": 1.2 },
+      "normal": { "$type": "number", "$value": 1.5 },
+      "relaxed": { "$type": "number", "$value": 1.7 }
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": { "$type": "duration", "$value": "80ms", "$description": "按下反馈" },
+      "fast": { "$type": "duration", "$value": "150ms", "$description": "悬停/颜色过渡" },
+      "base": { "$type": "duration", "$value": "240ms", "$description": "页面/面板切换" },
+      "slow": { "$type": "duration", "$value": "320ms", "$description": "首屏过渡上限" }
+    },
+    "easing": {
+      "standard": { "$type": "cubicBezier", "$value": [0.4, 0, 0.2, 1] },
+      "decelerate": { "$type": "cubicBezier", "$value": [0, 0, 0.2, 1] },
+      "accelerate": { "$type": "cubicBezier", "$value": [0.4, 0, 1, 1] }
+    }
+  },
+  "shadow": {
+    "card": { "$type": "shadow", "$value": { "color": "rgba(0,0,0,0.35)", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px" } },
+    "overlay": { "$type": "shadow", "$value": { "color": "rgba(0,0,0,0.45)", "offsetX": "0px", "offsetY": "16px", "blur": "40px", "spread": "0px" } },
+    "focus": { "$type": "shadow", "$value": { "color": "rgba(91,200,240,0.45)", "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "2px" } }
+  },
+  "border": {
+    "width": {
+      "default": { "$type": "dimension", "$value": "1px" },
+      "focus": { "$type": "dimension", "$value": "2px" }
+    }
+  },
+  "opacity": {
+    "disabled": { "$type": "number", "$value": 0.45 },
+    "muted": { "$type": "number", "$value": 0.6 }
+  },
+  "theme": {
+    "$description": "主题预设（2026-11-01 UI 补丁）。运行时通过 [data-theme] 覆盖强调色、聚焦环、状态信息色、光晕与渐变；背景与文本色保持不变。",
+    "ice": {
+      "accentDefault": { "$type": "color", "$value": "#5bc8f0" },
+      "accentHover": { "$type": "color", "$value": "#7ad6f5" },
+      "accentActive": { "$type": "color", "$value": "#45b4da" },
+      "accentSubtle": { "$type": "color", "$value": "rgba(91, 200, 240, 0.12)" },
+      "borderFocus": { "$type": "color", "$value": "#5bc8f0" },
+      "statusInfo": { "$type": "color", "$value": "#5bc8f0" },
+      "glow": { "$type": "color", "$value": "rgba(91, 200, 240, 0.10)" },
+      "gradient": { "$type": "string", "$value": "linear-gradient(135deg, #7ad6f5, #3a9fc7)" }
+    },
+    "emerald": {
+      "accentDefault": { "$type": "color", "$value": "#4cc9a0" },
+      "accentHover": { "$type": "color", "$value": "#6adbb6" },
+      "accentActive": { "$type": "color", "$value": "#35a986" },
+      "accentSubtle": { "$type": "color", "$value": "rgba(76, 201, 160, 0.14)" },
+      "borderFocus": { "$type": "color", "$value": "#4cc9a0" },
+      "statusInfo": { "$type": "color", "$value": "#4cc9a0" },
+      "glow": { "$type": "color", "$value": "rgba(76, 201, 160, 0.10)" },
+      "gradient": { "$type": "string", "$value": "linear-gradient(135deg, #6adbb6, #2f9b78)" }
+    },
+    "violet": {
+      "accentDefault": { "$type": "color", "$value": "#a78bfa" },
+      "accentHover": { "$type": "color", "$value": "#b9a3ff" },
+      "accentActive": { "$type": "color", "$value": "#8b6fe8" },
+      "accentSubtle": { "$type": "color", "$value": "rgba(167, 139, 250, 0.15)" },
+      "borderFocus": { "$type": "color", "$value": "#a78bfa" },
+      "statusInfo": { "$type": "color", "$value": "#a78bfa" },
+      "glow": { "$type": "color", "$value": "rgba(167, 139, 250, 0.12)" },
+      "gradient": { "$type": "string", "$value": "linear-gradient(135deg, #c4b5fd, #7c5cd6)" }
+    },
+    "amber": {
+      "accentDefault": { "$type": "color", "$value": "#e0a94a" },
+      "accentHover": { "$type": "color", "$value": "#edbd68" },
+      "accentActive": { "$type": "color", "$value": "#c4922f" },
+      "accentSubtle": { "$type": "color", "$value": "rgba(224, 169, 74, 0.14)" },
+      "borderFocus": { "$type": "color", "$value": "#e0a94a" },
+      "statusInfo": { "$type": "color", "$value": "#e0a94a" },
+      "glow": { "$type": "color", "$value": "rgba(224, 169, 74, 0.10)" },
+      "gradient": { "$type": "string", "$value": "linear-gradient(135deg, #f0c674, #b87b22)" }
+    }
+  },
+  "zIndex": {
+    "base": { "$type": "number", "$value": 0 },
+    "sticky": { "$type": "number", "$value": 10 },
+    "overlay": { "$type": "number", "$value": 100 },
+    "modal": { "$type": "number", "$value": 200 },
+    "toast": { "$type": "number", "$value": 300 }
+  }
+}

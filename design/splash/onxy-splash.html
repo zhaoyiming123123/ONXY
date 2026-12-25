@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ONYX</title>
+<style>
+:root{--bg:#0A0A0B;--fg:#F4F4F2;--accent:#A6A6A6}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="ONYX">
+  <defs id="defs"></defs>
+  <rect id="bg" x="-4500" y="-4500" width="10600" height="10600" fill="var(--bg)"/>
+  <g id="crew"></g>
+</svg>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   0. utils
+   ============================================================ */
+var PI = Math.PI, TAU = PI * 2, DEG = PI / 180;
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function seg(t, a, b){ return clamp((t - a) / (b - a), 0, 1); }
+function lerp(a, b, u){ return a + (b - a) * u; }
+function eOutCubic(u){ return 1 - Math.pow(1 - u, 3); }
+function eInCubic(u){ return u * u * u; }
+function eInOutCubic(u){ return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+function eInOutSine(u){ return -(Math.cos(PI * u) - 1) / 2; }
+function eOutExpo(u){ return u >= 1 ? 1 : 1 - Math.pow(2, -10 * u); }
+function $(s, r){ return (r || document).querySelector(s); }
+
+/* ============================================================
+   1. timeline (seconds)
+   ============================================================ */
+var TL = {
+  a0: 0.20, aStep: 0.12, aDur: 0.50,       // Act 01 : glyph construction, centred word
+  liftA: 1.42, liftB: 1.76,                // letters lift into orbit
+  orbitA: 1.76, orbitB: 2.56,              // orbit revolution, O opens to C
+  pullA: 2.50, pullB: 2.80,                // letters spiral into the core
+  burstA: 2.82,                            // word bursts back out from the centre
+  waveA: 3.40,                             // rhythm pass A : O → X, hop + lean
+  waveB: 3.76,                             // rhythm pass B : X → O, dip + counter-lean
+  lockA: 4.32,                             // letters click into their final seats
+  replay: 5.02,
+  skipAt: 4.36,
+  end: 5.32
+};
+
+/* ============================================================
+   2. glyph geometry (unit system: cap height 10, centred at 0,0)
+   ============================================================ */
+var SW = 1.95;
+var WORD_Y = 500, ORBIT_Y = 500, WCX = 800;
+
+var G = {
+  O: {w: 10, arcs: [
+        'M -4.0195 0.2106 A 4.025 4.025 0 1 1 4.0195 0.2106',
+        'M 4.0195 -0.2106 A 4.025 4.025 0 1 1 -4.0195 -0.2106'
+      ]},
+  N: {w: 8.4, polys: [
+        [[-4.2,-5],[-2.25,-5],[-2.25,5],[-4.2,5]],
+        [[-4.2,-5],[-1.88,-5],[4.2,5],[1.88,5]],
+        [[2.25,-5],[4.2,-5],[4.2,5],[2.25,5]]
+      ]},
+  Y: {w: 8.4, polys: [
+        [[-0.975,0.3],[0.975,0.3],[0.975,5],[-0.975,5]],
+        [[1.99,-5],[4.16,-5],[1.085,1.15],[-1.085,1.15]],
+        [[-4.16,-5],[-1.99,-5],[1.085,1.15],[-1.085,1.15]]
+      ]},
+  X: {w: 8.4, polys: [
+        [[-4.2,-5],[-1.655,-5],[4.2,5],[1.655,5]],
+        [[4.2,-5],[1.655,-5],[-4.2,5],[-1.655,5]]
+      ]}
+};
+/* reveal schedule in Act 01 : dir + start offset + duration */
+var REVEAL = {
+  N: [{dir:'up', s:0, d:0.30}, {dir:'down', s:0.09, d:0.34}, {dir:'up', s:0.18, d:0.30}],
+  Y: [{dir:'up', s:0, d:0.28}, {dir:'down', s:0.09, d:0.32}, {dir:'down', s:0.09, d:0.32}],
+  X: [{dir:'down', s:0, d:0.30}, {dir:'down', s:0.10, d:0.30}]
+};
+var KINDS = ['O', 'N', 'Y', 'X'];
+
+function polyPath(pts){
+  var d = '';
+  for(var i = 0; i < pts.length; i++) d += (i ? 'L' : 'M') + pts[i][0] + ' ' + pts[i][1] + ' ';
+  return d + 'Z';
+}
+function bbox(pts){
+  var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for(var i = 0; i < pts.length; i++){
+    x0 = Math.min(x0, pts[i][0]); x1 = Math.max(x1, pts[i][0]);
+    y0 = Math.min(y0, pts[i][1]); y1 = Math.max(y1, pts[i][1]);
+  }
+  return {x: x0, y: y0, w: x1 - x0, h: y1 - y0};
+}
+
+/* ============================================================
+   3. build defs + the four letters
+   ============================================================ */
+var defs = $('#defs');
+var defsHTML = '';
+KINDS.forEach(function(k){
+  if(k === 'O') return;
+  var g = G[k];
+  defsHTML += '<g id="g' + k + '" fill="currentColor">';
+  g.polys.forEach(function(p){ defsHTML += '<path d="' + polyPath(p) + '"/>'; });
+  defsHTML += '</g>';
+});
+
+var LETTERS = [
+  {kind: 'O', x: 470,    g0: TL.a0 + 0 * TL.aStep},
+  {kind: 'N', x: 707.6,  g0: TL.a0 + 1 * TL.aStep},
+  {kind: 'Y', x: 927.6,  g0: TL.a0 + 2 * TL.aStep},
+  {kind: 'X', x: 1147.6, g0: TL.a0 + 3 * TL.aStep}
+];
+var crewHTML = '';
+LETTERS.forEach(function(L, i){
+  var g = G[L.kind];
+  var inner = '';
+  if(L.kind === 'O'){
+    inner = '<g class="half" data-h="0"><path class="arc" d="' + g.arcs[0] + '" pathLength="1" fill="none" stroke="currentColor" stroke-width="' + SW + '" stroke-dasharray="1 1" stroke-dashoffset="1"/></g>' +
+            '<g class="half" data-h="1"><path class="arc" d="' + g.arcs[1] + '" pathLength="1" fill="none" stroke="currentColor" stroke-width="' + SW + '" stroke-dasharray="1 1" stroke-dashoffset="1"/></g>';
+  } else {
+    g.polys.forEach(function(p, pi){
+      var b = bbox(p);
+      var id = 'mc' + i + 'p' + pi;
+      defsHTML += '<clipPath id="' + id + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '"/></clipPath>';
+      inner += '<path class="part" data-p="' + pi + '" d="' + polyPath(p) + '" fill="currentColor" clip-path="url(#' + id + ')"/>';
+    });
+  }
+  crewHTML += '<g class="L" data-i="' + i + '" style="color:var(--' + (i === 0 ? 'accent' : 'fg') + ')"><g class="rig">' + inner + '</g></g>';
+});
+defs.innerHTML += defsHTML;
+
+var crew = $('#crew');
+crew.innerHTML = crewHTML;
+var letterEls = [].slice.call(crew.querySelectorAll('.L')).map(function(root, i){
+  var L = LETTERS[i];
+  var o = {kind: L.kind, root: root, rig: root.querySelector('.rig'), g0: L.g0, x: L.x};
+  if(L.kind === 'O'){
+    o.halves = [].slice.call(root.querySelectorAll('.half'));
+    o.arcs = [].slice.call(root.querySelectorAll('.arc'));
+  } else {
+    o.parts = [].slice.call(root.querySelectorAll('.part')).map(function(el, pi){
+      var sk = REVEAL[L.kind][pi];
+      var b = bbox(G[L.kind].polys[pi]);
+      var rect = defs.querySelector('#mc' + i + 'p' + pi + ' rect');
+      return {el: el, rect: rect, b: b, dir: sk.dir, s: sk.s, d: sk.d};
+    });
+  }
+  return o;
+});
+
+/* ============================================================
+   4. render
+   ============================================================ */
+var stage = $('#stage');
+var curT = 0, sceneK = 1, reduced = false;
+
+/* orbit slots : O left, N top, Y right, X bottom (angles grow clockwise on screen) */
+var PHI = [Math.PI, 1.5 * Math.PI, 0, 0.5 * Math.PI];
+var A0 = [Math.PI, Math.PI, 0, 0], R0 = [0, 0, 0, 0];
+LETTERS.forEach(function(L, i){
+  R0[i] = Math.hypot(L.x - WCX, WORD_Y - ORBIT_Y);
+});
+var SGN = [1, -1, 1, -1];
+
+function renderCrew(t){
+  var show = (t < TL.pullB) || (t >= TL.burstA - 0.004);
+  crew.style.display = show ? '' : 'none';
+  if(!show) return;
+
+  for(var i = 0; i < 4; i++){
+    var L = letterEls[i];
+    var px, py, rot, sc, halfRot = 0, op = 1;
+
+    if(t < TL.liftA){
+      /* Act 01 : write on in place, settle on the centre line */
+      var ea = eOutCubic(seg(t, L.g0, L.g0 + 0.56));
+      px = L.x;
+      py = WORD_Y + (1 - ea) * 26;
+      rot = (1 - ea) * (i % 2 ? -4.5 : 4.5);
+      sc = lerp(0.92, 1, ea);
+    } else if(t < TL.burstA - 0.004){
+      /* Act 02 : lift into orbit, revolve, spiral into the centre */
+      var lift = eInOutCubic(seg(t, TL.liftA, TL.liftB));
+      var oe = eInOutSine(seg(t, TL.orbitA, TL.orbitB));
+      var alpha = 195 * oe;
+      var pull = eInCubic(seg(t, TL.pullA, TL.pullB));
+      var ang = lerp(A0[i], PHI[i], lift) + (alpha + 58 * pull) * DEG;
+      var rad = lerp(R0[i], 300 * sceneK, lift) * (1 - 0.93 * pull);
+      px = WCX + rad * Math.cos(ang);
+      py = ORBIT_Y + rad * Math.sin(ang);
+      rot = SGN[i] * (95 * lift + 140 * oe + 105 * pull) + alpha + 58 * pull;
+      sc = (lerp(1, 0.82 * sceneK, lift) + 0.022 * sceneK * Math.sin(TAU * oe)) * Math.max(0, 1 - 1.12 * pull);
+      halfRot = 62 * Math.sin(PI * oe) + 82 * pull;
+      op = 1 - seg(pull, 0.82, 1);
+    } else {
+      /* Act 03 : burst out, ripple in two passes */
+      var ub = seg(t, TL.burstA + i * 0.055, TL.burstA + i * 0.055 + 0.52);
+      var eb = eOutExpo(ub);
+      px = lerp(WCX, L.x, eb);
+      py = lerp(ORBIT_Y, WORD_Y, eb);
+      rot = (1 - eb) * (i % 2 ? 205 : -205);
+      sc = Math.max(0, eb);
+      halfRot = 80 * (1 - eb);
+
+      /* pass A : O → X, hop up + lean with the wave */
+      var uA = seg(t, TL.waveA + i * 0.065, TL.waveA + i * 0.065 + 0.34);
+      var sA = Math.sin(PI * uA);
+      /* pass B : X → O, dip down + lean back */
+      var uB = seg(t, TL.waveB + (3 - i) * 0.065, TL.waveB + (3 - i) * 0.065 + 0.34);
+      var sB = Math.sin(PI * uB);
+
+      px += (i - 1.5) * (5.5 * sA - 4.0 * sB);
+      py += -18 * sA + 15 * sB;
+      rot += 5.0 * sA - 4.2 * sB;
+      sc *= 1 + 0.036 * sA + 0.022 * sB;
+      halfRot += -34 * sA - 24 * sB;
+
+      /* Act 04 : letters draw inward and click into their final seats */
+      var ul = seg(t, TL.lockA + i * 0.06, TL.lockA + i * 0.06 + 0.56);
+      var eu = eOutCubic(ul);
+      px += (i - 1.5) * 22 * (1 - eu);
+      py += -16 * (1 - eu);
+      rot += (i % 2 ? 3.4 : -3.4) * (1 - eu);
+      sc *= 1 + 0.07 * (1 - eu);
+    }
+
+    L.root.setAttribute('transform',
+      'translate(' + px.toFixed(2) + ' ' + py.toFixed(2) + ') rotate(' + rot.toFixed(3) + ') scale(' + (22 * sc).toFixed(4) + ')');
+    if(op < 1) L.root.setAttribute('opacity', op.toFixed(3));
+    else if(L.root.hasAttribute('opacity')) L.root.removeAttribute('opacity');
+
+    if(L.kind === 'O'){
+      L.halves[0].setAttribute('transform', 'rotate(' + halfRot.toFixed(2) + ')');
+      L.halves[1].setAttribute('transform', 'rotate(' + (-halfRot).toFixed(2) + ')');
+      if(t < L.g0){
+        if(L.arcDone !== 'off'){
+          L.arcDone = 'off';
+          L.arcs.forEach(function(a){ a.setAttribute('opacity', '0'); });
+        }
+      } else {
+        var eo = eOutCubic(seg(t, L.g0, L.g0 + TL.aDur));
+        if(eo >= 1){
+          if(L.arcDone !== true){
+            L.arcDone = true;
+            L.arcs.forEach(function(a){ a.removeAttribute('opacity'); a.removeAttribute('stroke-dasharray'); a.removeAttribute('stroke-dashoffset'); });
+          }
+        } else {
+          L.arcDone = false;
+          L.arcs.forEach(function(a){
+            a.removeAttribute('opacity');
+            a.setAttribute('stroke-dasharray', '1 1');
+            a.setAttribute('stroke-dashoffset', (1 - eo).toFixed(4));
+          });
+        }
+      }
+    } else {
+      for(var p = 0; p < L.parts.length; p++){
+        var part = L.parts[p];
+        var ep = eOutCubic(seg(t, L.g0 + part.s, L.g0 + part.s + part.d));
+        var b = part.b;
+        part.rect.setAttribute('height', (b.h * ep).toFixed(3));
+        part.rect.setAttribute('y', (part.dir === 'up' ? b.y + b.h - b.h * ep : b.y).toFixed(3));
+      }
+    }
+  }
+}
+
+function render(t){
+  curT = t;
+  renderCrew(t);
+}
+
+/* ============================================================
+   5. camera fit
+   ============================================================ */
+var svgEl = $('#stage');
+function fit(){
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var r = vw / vh;
+  var S;
+  if(r >= 1.05){
+    S = Math.max(vw / 1600, vh / 1000);
+  } else {
+    S = Math.max(vw / 1300, vh / 2600);
+  }
+  var w = vw / S, h = vh / S;
+  svgEl.setAttribute('viewBox', (800 - w / 2).toFixed(2) + ' ' + (500 - h / 2).toFixed(2) + ' ' + w.toFixed(2) + ' ' + h.toFixed(2));
+  /* orbit radius + glyph extents ≈ 420 units : keep the whole revolution in frame */
+  sceneK = clamp(Math.min(1, (w / 2 - 24) / 420, (h / 2 - 24) / 420), 0.42, 1);
+  render(curT);
+}
+window.addEventListener('resize', fit);
+
+/* ============================================================
+   6. playback + interaction
+   ============================================================ */
+var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+reduced = mq.matches;
+var t0 = 0, running = false, rafId = 0;
+
+function loop(){
+  if(!running) return;
+  var t = (performance.now() - t0) / 1000;
+  t = Math.min(t, TL.end + 30);
+  render(t);
+  rafId = requestAnimationFrame(loop);
+}
+function start(){
+  if(reduced){
+    running = false;
+    cancelAnimationFrame(rafId);
+    render(TL.end + 0.05);
+    return;
+  }
+  cancelAnimationFrame(rafId);
+  t0 = performance.now();
+  running = true;
+  loop();
+}
+function skip(){
+  if(reduced) return;
+  t0 = performance.now() - TL.skipAt * 1000;
+  if(!running){ running = true; loop(); }
+}
+function onTap(){
+  if(reduced) return;
+  if(curT < TL.skipAt){ skip(); }
+  else if(curT >= TL.replay){ start(); }
+}
+window.addEventListener('pointerdown', onTap, true);
+window.addEventListener('keydown', function(e){
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.key === 'Tab') return;
+  if(reduced) return;
+  if(curT < TL.skipAt){
+    if(e.key === ' ' || e.key === 'Enter' || e.key === 'Escape' || e.key.length === 1) e.preventDefault();
+    skip();
+  } else if(curT >= TL.replay){
+    if(e.key === ' ' || e.key === 'Enter') e.preventDefault();
+    start();
+  }
+});
+if(mq.addEventListener){
+  mq.addEventListener('change', function(){
+    reduced = mq.matches;
+    if(reduced){ running = false; cancelAnimationFrame(rafId); render(TL.end + 0.05); }
+    else start();
+  });
+}
+
+/* QA hooks */
+window.ONYX = {
+  frame: function(sec){
+    running = false;
+    cancelAnimationFrame(rafId);
+    render(sec);
+  },
+  seek: function(sec){
+    if(reduced){ render(TL.end + 0.05); return; }
+    cancelAnimationFrame(rafId);
+    t0 = performance.now() - sec * 1000;
+    running = true;
+    loop();
+  },
+  state: function(){ return {t: curT, running: running, reduced: reduced}; }
+};
+
+/* boot */
+fit();
+start();
+
+})();
+</script>
+</body>
+</html>

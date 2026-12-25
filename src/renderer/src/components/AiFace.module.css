@@ -1,0 +1,198 @@
+.face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: var(--color-text-muted);
+}
+
+.face svg {
+  width: 112px;
+  height: 112px;
+  overflow: visible;
+}
+
+.head {
+  fill: rgba(118, 184, 245, 0.045);
+  stroke: rgba(118, 184, 245, 0.35);
+  stroke-width: 1.2;
+}
+
+.antenna {
+  fill: none;
+  stroke: rgba(118, 184, 245, 0.35);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.antennaDot {
+  fill: var(--color-accent-default);
+  opacity: 0.8;
+}
+
+.eyesClosed path {
+  fill: none;
+  stroke: rgba(169, 186, 205, 0.72);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.eyesOpen {
+  display: none;
+}
+
+.eyesOpen ellipse {
+  fill: rgba(118, 184, 245, 0.12);
+  stroke: var(--color-accent-default);
+  stroke-width: 1.2;
+}
+
+.pupils {
+  transform-origin: 60px 59px;
+}
+
+.pupils circle {
+  fill: var(--color-accent-default);
+}
+
+.blink {
+  fill: none;
+  stroke: var(--color-accent-default);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.mouth {
+  fill: none;
+  stroke: rgba(169, 186, 205, 0.55);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.statusDot {
+  fill: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.stateLabel {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* 空闲：闭眼、轻微呼吸 */
+.idle svg {
+  animation: aiBreathe 5.5s ease-in-out infinite;
+}
+
+.idle .statusDot {
+  fill: var(--color-text-muted);
+}
+
+/* 已加载：睁眼、缓慢观察、偶尔眨眼 */
+.ready .eyesClosed,
+.working .eyesClosed {
+  display: none;
+}
+
+.ready .eyesOpen,
+.working .eyesOpen {
+  display: block;
+}
+
+.ready .pupils,
+.working .pupils {
+  animation: aiGaze 7.5s ease-in-out infinite;
+}
+
+.ready .blink,
+.working .blink {
+  animation: aiBlink 6.8s ease-in-out infinite;
+}
+
+.ready .statusDot,
+.working .statusDot {
+  fill: var(--color-accent-default);
+  opacity: 1;
+}
+
+.working svg {
+  animation: aiFocus 2.6s ease-in-out infinite;
+}
+
+.working .mouth {
+  stroke: var(--color-accent-default);
+}
+
+@keyframes aiBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.018);
+    opacity: 1;
+  }
+}
+
+@keyframes aiGaze {
+  0%,
+  24%,
+  100% {
+    transform: translateX(0);
+  }
+  34%,
+  46% {
+    transform: translateX(-2.4px);
+  }
+  58%,
+  72% {
+    transform: translateX(2.4px);
+  }
+  82% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes aiBlink {
+  0%,
+  43%,
+  47%,
+  100% {
+    opacity: 0;
+  }
+  44%,
+  46% {
+    opacity: 1;
+  }
+}
+
+@keyframes aiFocus {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(118, 184, 245, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgba(118, 184, 245, 0.18));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle svg,
+  .working svg,
+  .ready .pupils,
+  .working .pupils,
+  .ready .blink,
+  .working .blink {
+    animation: none;
+  }
+
+  .ready .blink,
+  .working .blink {
+    opacity: 0;
+  }
+}

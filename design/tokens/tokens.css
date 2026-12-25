@@ -1,0 +1,190 @@
+/* =============================================================================
+   大一统计划 — CSS Variables（v0.2）
+   由 design-tokens.json 手工转译；修改时先改 JSON，再同步本文件。
+   来源：VISUAL_DESIGN.md v0.2
+   ============================================================================= */
+
+:root {
+  /* ---------- 背景 ---------- */
+  --color-bg-base: #121417;
+  --color-bg-surface: #1a1d21;
+  --color-bg-card: #23272b;
+  --color-bg-card-hover: #2a2f34;
+  --color-bg-overlay: rgba(0, 0, 0, 0.55);
+
+  /* ---------- 文本 ---------- */
+  --color-text-primary: #e8eaed;
+  --color-text-secondary: #9aa0a6;
+  --color-text-muted: #5f6368;
+  --color-text-inverse: #0e1114;
+
+  /* ---------- 边框 ---------- */
+  --color-border-subtle: rgba(46, 51, 56, 0.6);
+  --color-border-default: #2e3338;
+  --color-border-strong: #3a4046;
+  --color-border-focus: #5bc8f0;
+
+  /* ---------- 强调色 ---------- */
+  --color-accent-default: #5bc8f0;
+  --color-accent-hover: #7ad6f5;
+  --color-accent-active: #45b4da;
+  --color-accent-subtle: rgba(91, 200, 240, 0.12);
+  --color-accent-on-accent: #0e1114;
+
+  /* ---------- 状态色 ---------- */
+  --color-status-ok: #4caf7d;
+  --color-status-warn: #e0a94a;
+  --color-status-error: #e05a5a;
+  --color-status-info: #5bc8f0;
+
+  /* ---------- 间距（4px 基准） ---------- */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---------- 圆角 ---------- */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ---------- 字体 ---------- */
+  --font-sans: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 32px;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* ---------- 动效 ---------- */
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 320ms;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------- 阴影 / 层级 ---------- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-focus: 0 0 0 2px rgba(91, 200, 240, 0.45);
+
+  --border-width: 1px;
+  --border-width-focus: 2px;
+
+  --opacity-disabled: 0.45;
+  --opacity-muted: 0.6;
+
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-overlay: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}
+
+/* 基础外观：仅提供最小重置，不包含任何界面实现 */
+:root {
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 全局焦点可见性：不得移除 */
+:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* 尊重系统的减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =============================================================================
+   Theme presets（2026-11-01 UI 补丁）
+   默认冰蓝；运行时通过 document.documentElement.dataset.theme 切换。
+   ============================================================================= */
+
+:root {
+  --theme-glow: rgba(91, 200, 240, 0.1);
+  --theme-gradient: linear-gradient(135deg, #7ad6f5, #3a9fc7);
+}
+
+[data-theme='emerald'] {
+  --color-accent-default: #4cc9a0;
+  --color-accent-hover: #6adbb6;
+  --color-accent-active: #35a986;
+  --color-accent-subtle: rgba(76, 201, 160, 0.14);
+  --color-border-focus: #4cc9a0;
+  --color-status-info: #4cc9a0;
+  --shadow-focus: 0 0 0 2px rgba(76, 201, 160, 0.45);
+  --theme-glow: rgba(76, 201, 160, 0.1);
+  --theme-gradient: linear-gradient(135deg, #6adbb6, #2f9b78);
+}
+
+[data-theme='violet'] {
+  --color-accent-default: #a78bfa;
+  --color-accent-hover: #b9a3ff;
+  --color-accent-active: #8b6fe8;
+  --color-accent-subtle: rgba(167, 139, 250, 0.15);
+  --color-border-focus: #a78bfa;
+  --color-status-info: #a78bfa;
+  --shadow-focus: 0 0 0 2px rgba(167, 139, 250, 0.45);
+  --theme-glow: rgba(167, 139, 250, 0.12);
+  --theme-gradient: linear-gradient(135deg, #c4b5fd, #7c5cd6);
+}
+
+[data-theme='amber'] {
+  --color-accent-default: #e0a94a;
+  --color-accent-hover: #edbd68;
+  --color-accent-active: #c4922f;
+  --color-accent-subtle: rgba(224, 169, 74, 0.14);
+  --color-border-focus: #e0a94a;
+  --color-status-info: #e0a94a;
+  --shadow-focus: 0 0 0 2px rgba(224, 169, 74, 0.45);
+  --theme-glow: rgba(224, 169, 74, 0.1);
+  --theme-gradient: linear-gradient(135deg, #f0c674, #b87b22);
+}

@@ -1,0 +1,41 @@
+# Dependencies and build outputs
+node_modules/
+out/
+dist/
+release/
+*.tsbuildinfo
+
+# Package manager / Electron caches
+.npm-cache/
+.electron-cache/
+
+# Local environment and secrets
+.env
+.env.*
+.env.local
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Local verification and temporary work
+.verify/
+.ux-*
+.tmp-*
+inventory-output/
+inventory-*/
+windows-assets.json
+wsl-services.json
+
+# Local shortcuts and OS noise
+*.lnk
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / tooling
+.idea/
+.vscode/
+.claude/

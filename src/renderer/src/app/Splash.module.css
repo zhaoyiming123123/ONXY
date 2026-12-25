@@ -1,0 +1,106 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: #0a0a0b;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mark {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 10px;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+}
+
+.mark span {
+  border-radius: 2px;
+  background: var(--color-accent-default);
+  opacity: 0.9;
+}
+
+.mark span:nth-child(2),
+.mark span:nth-child(3) {
+  opacity: 0.55;
+}
+
+.name {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.18em;
+}
+
+.sub {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.bar {
+  width: 120px;
+  height: 2px;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  background: var(--color-border-default);
+}
+
+.bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--color-accent-default);
+  animation: splash-bar 1s var(--ease-standard) infinite;
+}
+
+.hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 2;
+  margin-top: var(--space-1);
+  color: rgba(244, 244, 242, 0.42);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@keyframes splash-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    animation: none;
+  }
+}

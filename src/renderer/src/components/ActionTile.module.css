@@ -1,0 +1,124 @@
+.tile {
+  --tile-text: #eef3f8;
+  --tile-soft: #a9bacd;
+  --tile-muted: #74879c;
+  --tile-line: rgba(126, 156, 190, 0.16);
+  --tile-line-strong: rgba(126, 156, 190, 0.28);
+  --tile-accent: #76b8f5;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 86px;
+  padding: 16px 14px 16px 16px;
+  border: 1px solid var(--tile-line);
+  border-radius: 10px;
+  background: #151d27;
+  color: var(--tile-text);
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.tile:hover:not(:disabled) {
+  border-color: var(--tile-line-strong);
+  background: #1b2431;
+}
+
+.tile:active:not(:disabled) {
+  background: #121a23;
+}
+
+.tile:focus-visible {
+  outline: 2px solid rgba(118, 184, 245, 0.6);
+  outline-offset: 2px;
+}
+
+.tile:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.icon {
+  display: flex;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--tile-line);
+  border-radius: 9px;
+  background: rgba(118, 184, 245, 0.07);
+  color: var(--tile-accent);
+}
+
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  overflow: hidden;
+  font-family: 'Noto Sans SC Medium', 'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--tile-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border: 1px solid var(--tile-line);
+  border-radius: 999px;
+  color: var(--tile-muted);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--tile-soft);
+  font-size: 11px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.arrow {
+  flex: 0 0 auto;
+  color: var(--tile-muted);
+  transition: color 120ms ease;
+}
+
+.tile:hover:not(:disabled) .arrow {
+  color: var(--tile-accent);
+}
+
+.tile:disabled .arrow {
+  color: var(--tile-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .arrow {
+    transition: none;
+  }
+}
