@@ -35,12 +35,12 @@ describe('portproxy 解析', () => {
     const raw = [
       '地址           端口        地址           端口',
       '--------------- ---------- --------------- ----------',
-      '0.0.0.0         3456       172.28.234.189  3456',
-      '0.0.0.0         9090       172.28.234.189  9090'
+      '0.0.0.0         3456       192.0.2.10  3456',
+      '0.0.0.0         9090       192.0.2.10  9090'
     ].join('\n')
     const rules = parsePortProxy(raw)
     expect(rules).toHaveLength(2)
-    expect(rules[0]).toEqual({ listenPort: 3456, connectAddress: '172.28.234.189', connectPort: 3456 })
+    expect(rules[0]).toEqual({ listenPort: 3456, connectAddress: '192.0.2.10', connectPort: 3456 })
   })
 })
 
@@ -83,7 +83,7 @@ describe('Docker 输出解析', () => {
 
 describe('服务器模块状态', () => {
   const data: DistroData = {
-    ip: '172.20.0.2',
+    ip: '192.0.2.20',
     kernel: '5.15.0',
     systemd: true,
     ports: [],

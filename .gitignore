@@ -22,12 +22,7 @@ logs/
 
 # Local verification and temporary work
 .verify/
-.ux-*
 .tmp-*
-inventory-output/
-inventory-*/
-windows-assets.json
-wsl-services.json
 
 # Local shortcuts and OS noise
 *.lnk

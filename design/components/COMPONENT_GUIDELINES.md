@@ -1,7 +1,7 @@
 # 核心组件规范（Do & Don't）
 
 > **版本**：v0.2 · **状态**：开发期参考规范
-> **来源**：`VISUAL_DESIGN.md` v0.2 + `design/tokens/`
+> **来源**：`design/tokens/`
 > **性质**：这是**样式基础与代码级约束**，不是界面实现，也不代表已开始开发。
 
 所有示例使用 `design/tokens/tokens.css` 中的 CSS Variables。组件尺寸遵循 4px 基准。
@@ -533,4 +533,4 @@ showToast('操作失败');
 | Pending | `border.default`（dashed）、`accent.subtle`、`accent.default` |
 | Feedback | `bg.card`、`status.error`、`radius.md`、`space.3/4` |
 
-> 修改任何 Token 前，先更新 `design-tokens.json`，再同步 `tokens.css`、`tailwind.config.js`、`tailwind.v4-theme.css`，并在 `docs/DECISION_LOG.md` 记录。
+> 修改任何 Token 前，先更新 `design-tokens.json`，再同步 `tokens.css`、`tailwind.config.js`、`tailwind.v4-theme.css`。

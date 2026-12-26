@@ -1,6 +1,6 @@
 # Design Tokens
 
-> 版本 v0.2 · 来源 `VISUAL_DESIGN.md` v0.2
+> 版本 v0.2 · ONXY Design Tokens
 
 ## 单一事实来源
 
@@ -18,8 +18,7 @@
 
 1. 修改 `design-tokens.json`。
 2. 同步上述三个产物。
-3. 若变化影响视觉原则，在 `docs/DECISION_LOG.md` 记录。
-4. 当前技术栈（D-020）不使用 Tailwind；`tailwind.config.js` 与 `tailwind.v4-theme.css` 仅作为保留产物，不进入运行时或构建流程。
+3. 当前技术栈不使用 Tailwind；`tailwind.config.js` 与 `tailwind.v4-theme.css` 仅作为保留产物，不进入运行时或构建流程。
 
 ## 命名约定
 
@@ -37,5 +36,5 @@
 
 ## 注意
 
-- `VISUAL_DESIGN.md` 中的数值为**提案值**，Token 已按提案值落地；最终精修需用户确认（D-016）。
+- 当前数值为 v0.2 版本，后续精修以 `design-tokens.json` 为准。
 - `--color-text-muted` 对比度较低，仅用于占位/禁用/非关键说明，不得用于正文。

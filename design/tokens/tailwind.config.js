@@ -1,5 +1,5 @@
 /**
- * 大一统计划 — Tailwind 配置（v0.2，保留产物）
+ * ONXY — Tailwind 配置（v0.2，保留产物）
  * 适配 Tailwind CSS v3.x；v4 请使用 tailwind.v4-theme.css。
  *
  * 注意：本文件是「规范转译产物」，不表示当前要安装 Tailwind 或开始实现界面。

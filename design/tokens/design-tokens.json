@@ -1,6 +1,6 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "大一统计划 Design Tokens v0.2。来源：VISUAL_DESIGN.md v0.2。本文件是 Token 的单一事实来源（D-012）。",
+  "$description": "ONXY Design Tokens v0.2。本文件是 Token 的单一事实来源。",
   "palette": {
     "graphite": {
       "950": { "$type": "color", "$value": "#0E1114", "$description": "最深背景 / 强调色上的文字" },
